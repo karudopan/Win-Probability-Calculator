@@ -7,7 +7,7 @@
   share/data/攻撃ログ.csv                 … 動画 C1〜C5 の攻撃 16,320 回
   share/data/行動順.csv                   … ターンごとの手番と使ったスキル
   share/data/キャラ.csv                    … 検証に使ったキャラのステータス
-  share/data/スキル一覧.csv                … wiki の全110スキル＋シミュレーターでの値・検証状況
+  share/data/スキル一覧.csv                … wiki の全120スキル＋シミュレーターでの値・検証状況
   share/data/職業補正.csv
   share/data/大会_*.json                   … 過去の大会の出場者（シミュレーターにそのまま渡せる形）
   share/data/戦闘検証ブック.xlsx           … 集計表（係数を変えると予測列が更新される）

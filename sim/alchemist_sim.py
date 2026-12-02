@@ -1,8 +1,13 @@
-"""あるけみすと 個人戦 勝率シミュレーター（第6版・暫定モデル）
+"""あるけみすと 個人戦 勝率シミュレーター（第7版・暫定モデル）
 
 使い方:
     python alchemist_sim.py entrants.json [--n 20000] [--matrix] [--json out.json]
     entrants.json は出場者8人のリスト（番号順）。形式は data/tournaments/ のファイルを参照。
+
+第7版の変更点（2026/12/02）
+- スキルの値を 2026/8/15 調整後の wiki（共同作成者のスキル事典）に合わせて約30技を更新。動画で確かめた技は変更なし
+- 砲撃士・賢者の10技を追加（全120技）。アルカシェルを実装
+- 詳細と仮定は docs/09（第7版の節）
 
 第6版の変更点（2026/12/02）
 - wiki の全110スキルを実装（未実装だった70個を追加。wiki の値のまま・動画未検証）。仮定は docs/09 に一覧
@@ -79,37 +84,37 @@ PARAMS = {
 SKILLS = {
     "勇猛果敢":   dict(kind="buff", rate=85, mp=5, buff={"STR": 1.35, "DEX": 1.15}, uses=1),
     "旅人の知恵": dict(kind="buff", rate=85, mp=8, buff={s: 1.16 for s in ("STR", "DEX", "AGI", "INT", "VIT", "LUK")}, uses=1),
-    "豪運の持ち主": dict(kind="buff", rate=100, mp=10, buff={"LUK": 1.50, "STR": 1.05, "DEX": 1.05}, uses=1),
+    "豪運の持ち主": dict(kind="buff", rate=100, mp=10, buff={"LUK": 1.50, "STR": 1.05, "DEX": 1.05}, str_from="LUK", uses=1),
     "フォーミュラーゼロ": dict(kind="formula", rate=75, mp=18, mult=1.6, hits=3, crit=False),
-    "狂鬼乱武":   dict(kind="phys", rate=70, mp=25, mult=0.7, hits=5, crit=True, crit_x=2.6, self_para=True),
+    "狂鬼乱武":   dict(kind="phys", rate=70, mp=25, mult=0.75, hits=5, crit=True, crit_x=2.6, self_para=True),
     "破魔の一撃": dict(kind="magic", rate=85, mp=20, mp_int=True, mult=1.2, hits=1, sure_crit=True),
     "メテオストライク": dict(kind="magic", rate=60, mp=25, mp_int=True, mult=2.05, hits=(3, 5)),
-    "ハーモニーの調べ": dict(kind="heal_cur", rate=80, mp=8, ratio=0.42),
+    "ハーモニーの調べ": dict(kind="heal_cur", rate=80, mp=8, ratio=0.38),
     "氷の嘲笑":   dict(kind="magic", rate=90, mp=18, mult=1.7, hits=1),
-    "パラリシスフォグ": dict(kind="magic", rate=85, mp=30, mult=2.0, hits=1, para=0.10, sleep=0.05),
+    "パラリシスフォグ": dict(kind="magic", rate=85, mp=30, mult=2.0, hits=1, para=0.12, sleep=0.06),
     "疾風迅雷":   dict(kind="phys", rate=95, mp=7, mult=2.0, hits=2, crit=True, charge=True),  # 倍率2.0×2回はC4で確認
     "追撃の矢":   dict(kind="phys", rate=90, mp=10, mult=2.2, hits=2, crit=True, charge=False),
     "ソニックバレット": dict(kind="phys", rate=90, mp=10, mult=0.7, hits=1, crit=True, charge=True, extra_action=True, uses=3),
     "ステラ・フィナーレ": dict(kind="stella", rate=80, mp=22, mult=1.9, crit=True),  # 倍率1.9・回数=使用済み攻撃スキル種類数+1（C5で確認）
     "ブレードジャグラー": dict(kind="blade", rate=80, mp=18, mult=0.77, mult_dex=0.66, decay=0.08, hits=(3, 5), crit=True),  # C5で確認
-    "マグナムハーモニクス": dict(kind="magnum", rate=80, mp=20, mult=2.0, mult_int=1.2, crit=True, charge=True),
+    "マグナムハーモニクス": dict(kind="magnum", rate=80, mp=20, mult=1.75, mult_int=1.75, crit=True, charge=True),
     "チャージ":   dict(kind="charge", rate=90, mp=15),
     "神水スプラッシュ": dict(kind="regen", rate=80, mp=30, uses=1),
     "アースクエイク": dict(kind="magic", rate=80, mp=20, mp_int=True, mult=2.9, hits=1),
     "ミラージュチェイン": dict(kind="magic", rate=90, mp=16, mult=(2.1, 2.6), hits=2),
-    "癒しの鎖":   dict(kind="heal_int", rate=75, mp=10, mult=1.5),
+    "癒しの鎖":   dict(kind="heal_int", rate=75, mp=10, mult=1.65),
     "毒矢":       dict(kind="phys", rate=100, mp=10, mult=1.0, hits=1, crit=False, charge=True, poison=True),
     "マナトリプラー": dict(kind="manatri", rate=100, mp=8, uses=1),
     "破壊の歌":   dict(kind="song", rate=80, mp=12, ratio=0.25),
     # --- 第5版で追加（wiki の値・未検証）
-    "ファイアボール": dict(kind="magic", rate=95, mp=10, mult=2.6, hits=1, rand_crit=True, crit_x=1.9),
+    "ファイアボール": dict(kind="magic", rate=95, mp=10, mult=2.9, hits=1, rand_crit=True, crit_x=1.9),
     "精神統一":   dict(kind="buff", rate=80, mp=5, buff={"INT": 1.30, "DEX": 1.05}, uses=1),
     "バトルクライ": dict(kind="buff", rate=85, mp=8, buff={"STR": 1.35, "DEX": 1.15}, uses=1),
     "スピードブースト": dict(kind="buff", rate=100, mp=0, buff={"AGI": 1.30}, uses=1),
-    "射撃精度アップ": dict(kind="buff", rate=80, mp=7, buff={"DEX": 1.5, "STR": 1.1, "LUK": 1.1}, uses=1),
-    "シャドウステップ": dict(kind="evade", rate=90, mp=5, bonus=0.05, uses=1),
+    "射撃精度アップ": dict(kind="buff", rate=80, mp=7, buff={"DEX": 1.5, "STR": 1.1, "LUK": 1.1}, str_from="DEX", uses=1),
+    "シャドウステップ": dict(kind="evade", rate=90, mp=5, bonus=0.25, uses=1),
     "一騎当千":   dict(kind="rateup", rate=80, mp=12, bonus=0.30, uses=1),
-    "ラストスタンド": dict(kind="laststand", rate=80, mp=10, uses=1),
+    "ラストスタンド": dict(kind="laststand", rate=90, mp=10, uses=1),
     "回復の風":   dict(kind="heal_max", rate=80, mp=10, ratio=0.15),
     "シュートザダイス": dict(kind="dice", rate=77, mp=7),
     # --- 第6版で追加（wiki の値・すべて動画未検証）。uses は「自分にかける系・重ねがけできない妨害＝1回、攻撃・その他＝99回」と仮定
@@ -118,15 +123,15 @@ SKILLS = {
     "睡眠のセレナーデ": dict(kind="status", rate=90, mp=10, status="sleep", prob=0.30),
     "リズムの舞": dict(kind="gauge", rate=90, mp=7, ratio=0.5),  # 相手の行動ゲージを満タン値の50%減らす（量は仮定）
     # 僧侶
-    "神聖なる手": dict(kind="heal_int", rate=100, mp=15, mult=1.5),
+    "神聖なる手": dict(kind="heal_int", rate=100, mp=15, mult=1.5, skip_if_full=True),
     "魔除けの祈り": dict(kind="ward", rate=100, mp=12, uses=1),
     # シーフ
     "ダブルスティール": dict(kind="steal", rate=85, mp=8, mult=1.0, hits=1, crit=True, charge=True),
     "暗闇の刺客": dict(kind="assassin", rate=85, mp=10, mult=4.5, success=1 / 3),
     "奇襲攻撃": dict(kind="ambush", rate=100, mp=12, mult=4.3, crit=True),
     # ウィザード
-    "アイスシールド": dict(kind="iceshield", rate=80, mp=12, cut=0.35, uses=1),
-    "ライトニングボルト": dict(kind="magic", rate=90, mp=15, mult=1.7, hits=1, rand_crit=True, para=0.40),
+    "アイスシールド": dict(kind="iceshield", rate=85, mp=12, cut=0.35, uses=1),
+    "ライトニングボルト": dict(kind="magic", rate=90, mp=15, mult=1.9, hits=1, rand_crit=True, para=0.40, para_on_miss=True),
     # ソルジャー
     "シールドバッシュ": dict(kind="phys", rate=80, mp=10, mult=1.2, hits=1, crit=True, self_buff={"VIT": 1.20, "LUK": 1.06}),
     "スピンアタック": dict(kind="phys", rate=80, mp=12, mult=2.5, hits=1, crit=False),
@@ -139,68 +144,82 @@ SKILLS = {
     "クリガード": dict(kind="critguard", rate=90, mp=12, uses=1),
     "かばう":     dict(kind="passive"),  # 1対1では効果なし
     # ドラグーン
-    "竜騎士の守護": dict(kind="buff", rate=100, mp=0, buff={"VIT": 1.50}, uses=1),
+    "竜騎士の守護": dict(kind="buff", rate=100, mp=0, buff={"VIT": 1.50, "INT": 1.05}, uses=1),  # 「次の行動が早い」は未反映
     "竜巻の舞":   dict(kind="phys", rate=85, mp=18, mult=1.5, hits=1, crit=False, para=0.30),
     "魔力共鳴":   dict(kind="manares", rate=70, mp=12, uses=1),
-    "アクアレイド": dict(kind="magic", rate=90, mp=18, mult=1.0, hits=1, rand_crit=True, charge=True, slow=0.60),
+    "アクアレイド": dict(kind="magic", rate=90, mp=18, mult=1.2, hits=1, rand_crit=True, charge=True, slow=0.60),
     # ネクロマンサー
     "魂の収穫":   dict(kind="harvest", rate=90, mp=18, mult=1.0),
     "冥界の風刃": dict(kind="phys", rate=85, mp=16, mult=1.0, hits=1, crit=False),  # 撃破時STR+40%は1対1では無関係
-    "アシッドレイン": dict(kind="magic", rate=90, mp=40, mult=1.1, hits=5, charge=True, int_down=0.02),
+    "アシッドレイン": dict(kind="magic", rate=90, mp=35, mult=1.1, hits=5, charge=True, debuffs={"INT": (0.02, 1.0)}),
     # ガンナー
-    "スティンガーショット": dict(kind="phys", rate=85, mp=12, mult=(2.2, 1.6), hits=2, crit=True, charge=True, vit_down=0.05),
-    "ネバーギブアップ": dict(kind="nevergiveup", rate=90, mp=10, max_amp=1.5, uses=1),
+    "スティンガーショット": dict(kind="phys", rate=85, mp=12, mult=(2.3, 1.7), hits=2, crit=True, charge=True, debuffs={"VIT": (0.05, 1.0)}),
+    "ネバーギブアップ": dict(kind="nevergiveup", rate=90, mp=10, uses=1),
     "トリノトリガー": dict(kind="passive"),  # 効果は mp_cost / amp で処理
     # バーサーカー
     "バーサクフォース": dict(kind="berserk", rate=90, mp=15, buff={"STR": 1.4, "DEX": 1.4, "AGI": 1.4, "INT": 1.2, "VIT": 1.2, "LUK": 1.2}, uses=1),
     "狂気の咆哮": dict(kind="debuff", rate=85, mp=10, ratio=0.88, uses=1),
-    "ファイナルデスブロウ": dict(kind="phys", rate=80, mp=30, mult=4.0, hits=1, crit=False, self_hp1=True),
+    "ファイナルデスブロウ": dict(kind="phys", rate=80, mp=30, mult=4.8, hits=1, crit=False, self_hp1=True),  # 8月調整で命中低下（量は不明・未反映）
     "アジリティミラー": dict(kind="agimirror", rate=90, mp=10, uses=1),
     # レイス
-    "ネザーバインド": dict(kind="nether", rate=80, mp=20, uses=1),
+    "ネザーバインド": dict(kind="nether", rate=90, mp=20, uses=1),
     "フォーチュンシフト": dict(kind="passive"),  # 味方がいないので入れ替え相手が自分だけ → 効果なし
     "ファントムボディ": dict(kind="passive"),  # 効果は hit_check で処理
     # ドクター
     "リザレクトライン": dict(kind="laststand", rate=80, mp=30, uses=1),  # 1対1では自分に付与と仮定
     "デッドリードーズ": dict(kind="magic", rate=80, mp=25, mult=3.55, hits=1, rand_crit=True, low_hit=True),
-    "アネシアフィールド": dict(kind="buff", rate=85, mp=30, buff={"VIT": 1.25}, uses=1),
+    "アネシアフィールド": dict(kind="buff", rate=85, mp=30, buff={"VIT": 1.40}, uses=1),
     # 侍
-    "鬼神返し":   dict(kind="counter", rate=90, mp=18, mult=1.7, crit=True),
+    "鬼神返し":   dict(kind="counter", rate=90, mp=18, mult=1.8, crit=True, guard=0.20),
     "魂滅斬":     dict(kind="mpburn", rate=80, mp=18, ratio=0.1),
     "不滅堅陣":   dict(kind="fudo", rate=85, mp=24, max_cut=0.5, uses=1),
     "侍魂":       dict(kind="passive"),  # 1対1では効果なし
     # ピエロ
     "戯れのカルナバル": dict(kind="carnival", rate=90, mp=18),
     "鏡の迷宮":   dict(kind="mirror", rate=85, mp=25),
-    "ジョーカーラプソディ": dict(kind="joker", rate=85, mp=24, cont=0.5),
+    "ジョーカーラプソディ": dict(kind="joker", rate=85, mp=24, mult=1.8, step=0.2, cont=0.55),
     # ダンサー
-    "静寂のシンフォニー": dict(kind="status", rate=75, mp=20, status="silence", prob=0.35),
-    "リプリーズワルツ": dict(kind="waltz", rate=85, mp=22, mult=1.5, mult_status=1.9, hits=3),
+    "静寂のシンフォニー": dict(kind="status", rate=80, mp=20, status="silence", prob=0.35),
+    "リプリーズワルツ": dict(kind="waltz", rate=85, mp=22, mult=1.5, mult_status=2.1, hits=3),
     "時空のタランテラ": dict(kind="status", rate=80, mp=25, status="aged", prob=1.0, uses=1),
     "ラブリートキシン": dict(kind="toxin", rate=100, mp=7, para=0.12, poison=0.05, uses=1),
     "絆":         dict(kind="passive"),  # ペットなし
     # テイマー
-    "スターズオブユニティ": dict(kind="phys", rate=85, mp=25, mult=1.0, hits=1, crit=True, charge=True),  # ペット追撃なし
+    "スターズオブユニティ": dict(kind="phys", rate=85, mp=25, mult=1.3, hits=1, crit=True, charge=True),  # ペット追撃なし
     "ソウルサモン": dict(kind="passive"),  # ペットなし
-    "アストラルエイム": dict(kind="astral", rate=95, mp=15, uses=1),
+    "アストラルエイム": dict(kind="astral", rate=95, mp=12, uses=1),
     "マジックウェイブ": dict(kind="manawave", rate=90, mp=35, uses=1),
     "マナシェル": dict(kind="passive"),  # 効果は deal で処理
     # アークメイジ
     "セレスティンフロー": dict(kind="celestine", rate=90, mp=12, step=0.01, uses=1),
-    "アビサルゲイズ": dict(kind="magic", rate=85, mp=15, mult=2.7, hits=1),
-    "カタストロフレイム": dict(kind="catastro", rate=70, mp=22, mp_int=True, mult=1.5, mult_dex=0.45, hits=(2, 5)),
+    "アビサルゲイズ": dict(kind="magic", rate=85, mp=15, mult=3.0, hits=1),
+    "カタストロフレイム": dict(kind="catastro", rate=70, mp=22, mp_int=True, mult=1.5, mult_dex=0.45, hits=(3, 5)),
     "ジャミングスペル": dict(kind="status", rate=90, mp=18, status="jam", prob=1.0, uses=1),
     "セーフティシーケンス": dict(kind="passive"),  # 設定回数が見えないため効果なし扱い
     # ラッキースター
     "クロマチックドロー": dict(kind="chromatic", rate=85, mp=10, uses=1),
-    "スターブリンク": dict(kind="status", rate=90, mp=8, status="flash", prob=1.0, uses=1),
+    "スターブリンク": dict(kind="status", rate=95, mp=8, status="flash", prob=1.0, uses=1),
     "ハイローラー": dict(kind="highroller", rate=85, mp=16, mult=1.4, mult_luk=0.8, crit=True, charge=True),
     "ラッキーセブンズ": dict(kind="passive"),  # 効果はシュートザダイスで処理
     # 忍者
     "朧蛇":       dict(kind="phys", rate=80, mp=12, mult=2.2, hits=1, crit=True, para=0.25),  # 1対1は「狙われにくい状態」でない前提で2.2
-    "刺閃":       dict(kind="phys", rate=85, mp=20, mult=1.1, hits=1, sure_crit=True),
-    "変わり身の術": dict(kind="decoy", rate=80, mp=12, cost=0.15, uses=1),
+    "刺閃":       dict(kind="phys", rate=85, mp=20, mult=1.25, hits=1, sure_crit=True),
+    "変わり身の術": dict(kind="decoy", rate=80, mp=12, cost=0.10, uses=1),  # 技表は15%、8月の変更履歴と本文は10%。「次の行動が早まる」は未反映
     "影縫い":     dict(kind="kagenui", rate=90, mp=20, uses=1),
+    # --- 第7版で追加：砲撃士・賢者（共同作成者のスキル事典＝wiki 2026/8/15 調整後の値・未検証）
+    # 砲撃士
+    "ブレイクキャノン": dict(kind="phys", rate=85, mp=35, mult=0.8, hits=5, crit=False, charge=True,
+                         debuffs={"STR": (0.02, 0.25), "VIT": (0.02, 0.25)}),
+    "殲滅砲撃":   dict(kind="phys", rate=75, mp=22, mult=1.0, hits=1, crit=True, crit_x=1.7, charge=True),  # 8月の威力強化後の係数は不明
+    "シュレッドファイア": dict(kind="phys", rate=75, mp=20, mult=2.9, hits=1, crit=False, charge=True),  # 撃破時の飛散は1対1では無関係
+    "ヘルタイマー": dict(kind="timer", rate=80, mp=25, mult=2.0, per_turn=0.25),  # 旧式。8月の強化後の値は不明
+    "ペイルドライブ": dict(kind="passive"),  # 状態異常を受けたら INT+5%（戦闘中1回と仮定）。apply_status で処理
+    # 賢者
+    "アイシクルスピア": dict(kind="magic", rate=95, mp=12, mult=2.6, hits=1, rand_crit=True, charge=True),
+    "ダークジャベリン": dict(kind="magic", rate=90, mp=20, mult=2.4, hits=1, rand_crit=True, mark=True),
+    "ブラッディアイズ": dict(kind="magic", rate=85, mp=18, mult=1.9, hits=1, drain=0.10),
+    "ピュリファイ": dict(kind="purify", rate=90, mp=15),
+    "アルカシェル": dict(kind="passive"),  # 最初の自分の行動まで被ダメ -15%、初回行動の与ダメ -10%。amp で処理
     # レンジャー（ペット関連：ペットが出ないので効果なし）
     "動物の語り手": dict(kind="passive"),
     "猛獣強化":   dict(kind="passive"),
@@ -211,19 +230,24 @@ SKILLS = {
     "サガブレイズ": dict(kind="passive"),
     "鷹の目":     dict(kind="passive"),
     "幸運の裁定者": dict(kind="passive"),
-    # 仕様不明（効果なしとして扱う）
-    "アルカシェル": dict(kind="unknown"),
 }
 ATTACK_KINDS = {"phys", "magic", "formula", "stella", "magnum", "blade",
                 "steal", "assassin", "ambush", "swapmagic", "harvest", "joker", "waltz", "catastro", "highroller"}
+# ステラ・フィナーレの「種類数」に数えない攻撃（分類が「特殊」の技。事典）
+SPECIAL_ATTACKS = {"ダブルスティール", "ねこだまし", "魂の収穫"}
 NON_ACTIVE_KINDS = ("passive", "unknown", "loopstop")
 # 第6版の未検証パラメータ（wiki の記述があいまいなもの）
 PARAMS.update({
-    # トリノトリガー：消費MP ×(a + b×回数)、威力 ×(c + d×回数)。回数＝その戦闘で使ったスキルの回数（解釈・未検証）
-    "trino_mp": (5.0, 0.5), "trino_pow": (1.025, 0.0006),
+    # トリノトリガー：消費MP ×(a + b×n)、威力 ×(c + d×n)。n＝トリノトリガーの設定回数（見えないので0と仮定。事典）
+    # 威力は技表では n=0 で1.05倍、本文の式では1.025倍（要照合）
+    "trino_mp": (5.0, 0.5), "trino_pow": (1.025, 0.0006), "trino_n": 0,
+    # ネバーギブアップ：HPの減り具合に応じて威力係数に最大 +1.0（乱数を掛ける前。事典。線形と仮定）
+    "ngu_add": 1.0,
     # 状態異常の持続：沈黙2回分・麻痺1回分・睡眠は毎回50%で起きる・鈍足/老化/閃光/ジャミングは戦闘終了まで（仮定）
-    "silence_turns": 2, "slow_factor": 0.5, "aged_heal": 0.6, "flash_miss": 0.10, "jam_rate": 0.15,
-    "phantom_evade": 0.05, "low_hit_k": 1.21,  # デッドリードーズ（命中低）は魔法の1.5倍補正なしと仮定
+    "silence_turns": 2, "slow_factor": 0.5, "aged_heal": 0.6, "jam_rate": 0.15,
+    "flash_miss": (0.20, 0.15),  # 閃光：物理20%・魔法15%で強制ミス（8月調整後の技表）
+    "phantom_evade": 0.05,  # ファントムボディ：AGI回避を抜ける確率から5ポイント引く（上限を掛ける前。事典）
+    "low_hit_k": 1.21,  # デッドリードーズ（命中低）は魔法の1.5倍補正なしと仮定
 })
 
 STATS = ("HP", "MP", "STR", "DEX", "AGI", "INT", "VIT", "LUK")
@@ -309,11 +333,20 @@ class Fighter:
     bturn: int = 0            # 現在の戦闘ターン（奇襲攻撃）
     gauge_T: float = 0.0      # 行動ゲージの満タン値（リズムの舞）
     did_attack: bool = False
+    # 第7版で追加
+    down: dict = field(default_factory=dict)  # 累積の能力低下（スティンガー・アシッドレイン・ブレイクキャノン）
+    marks: int = 0            # ダークジャベリンの刻印
+    acted: bool = False       # この戦闘で行動したか（アルカシェル）
+    timer_turn: int = -1      # ヘルタイマーを設置したターン（-1 は未設置）
+    paledrive: bool = False   # ペイルドライブ発動済み
+    last_cost: float = 0.0    # 直前に払ったMP（魔力共鳴）
 
     def stat(self, s):
         v = self.base[s] * self.mult.get(s, 1.0)
         if self.kage_dex and s == "DEX":
             v *= 1 + self.kage_dex  # 影縫い
+        if self.down:
+            v *= 1 - self.down.get(s, 0.0)
         return v
 
     def has(self, sk):
@@ -353,7 +386,11 @@ def reset_battle(f):
     f.ward = f.silence = f.astral = f.decoy = f.stance_hits = f.n_used = f.bturn = 0
     f.slow = f.aged = f.jam = f.flash = f.critguard = f.ngu = f.fudo = f.toxin = False
     f.manawave = f.celestine = f.kagenui = f.stance = f.roared = f.nethered = f.did_attack = False
-    f.ice = f.kage_ev = f.kage_dex = f.max_taken = f.gauge_T = 0.0
+    f.ice = f.kage_ev = f.kage_dex = f.max_taken = f.gauge_T = f.last_cost = 0.0
+    f.down = {}
+    f.marks = 0
+    f.acted = f.paledrive = False
+    f.timer_turn = -1
 
 
 def apply_status(d, status, P, ignore_ward=False):
@@ -361,6 +398,9 @@ def apply_status(d, status, P, ignore_ward=False):
     if d.ward and not ignore_ward:
         d.ward -= 1
         return
+    if d.has("ペイルドライブ") and not d.paledrive:
+        d.paledrive = True
+        d.mult["INT"] = d.mult.get("INT", 1.0) * 1.05  # ペイルドライブ：状態異常を受けたら INT+5%（他の能力は不明）
     if status == "poison":
         d.poison = True
     elif status == "para":
@@ -385,24 +425,58 @@ def has_status(f):
     return f.poison or f.skip > 0 or f.sleep or f.silence > 0 or f.slow or f.aged or f.jam or f.flash
 
 
+def status_list(f):
+    """解除できる状態異常の一覧（ピュリファイ）"""
+    out = [n for n, on in (("poison", f.poison), ("para", f.skip > 0), ("sleep", f.sleep), ("silence", f.silence > 0),
+                           ("slow", f.slow), ("aged", f.aged), ("jam", f.jam), ("flash", f.flash),
+                           ("manatri", f.mp_mult > 1)) if on]
+    return out
+
+
+def clear_status(f, st):
+    if st == "poison":
+        f.poison = False
+    elif st == "para":
+        f.skip = 0
+    elif st == "sleep":
+        f.sleep = False
+    elif st == "silence":
+        f.silence = 0
+    elif st in ("slow", "aged", "jam", "flash"):
+        setattr(f, st, False)
+    elif st == "manatri":
+        f.mp_mult = 1.0
+
+
 def heal(f, amount, P):
+    if f.marks:
+        f.marks -= 1  # ダークジャベリンの刻印：次の回復1回を無効化
+        return
     if f.aged:
         amount *= P["aged_heal"]
     f.hp = min(f.base["HP"], f.hp + amount)
 
 
-def amp(a, d, P, magic=False, skill=False):
-    """防御減算の前に掛かる倍率（ネバーギブアップ・トリノトリガー・不滅堅陣・アイスシールド）。何もなければ 1.0"""
+def amp(a, d, P, magic=False, skill=False, mult=1.0):
+    """防御減算の前に掛かる倍率。何もなければ 1.0
+    ネバーギブアップ・トリノトリガー・アルカシェル（攻撃側）／不滅堅陣・アイスシールド・鬼神返しの構え・アルカシェル（防御側）
+    mult はその打の威力係数（ネバーギブアップの加算を倍率に直すのに使う）"""
     m = 1.0
     if a.ngu:
-        m *= 1 + 0.5 * (1 - a.hp / a.base["HP"])
+        m *= (mult + P["ngu_add"] * (1 - a.hp / a.base["HP"])) / mult
     if skill and a.has("トリノトリガー"):
         c, k = P["trino_pow"]
-        m *= c + k * a.n_used
+        m *= c + k * P["trino_n"]
+    if not a.acted and a.has("アルカシェル"):
+        m *= 0.90  # アルカシェル：初回行動の与ダメ -10%
     if d.fudo:
         m *= 1 - 0.5 * min(1.0, (1 - d.hp / d.base["HP"]) / 0.75)
     if magic and d.ice:
         m *= 1 - d.ice
+    if d.stance:
+        m *= 1 - SKILLS["鬼神返し"]["guard"]  # 鬼神返しの構え中は被ダメ -20%
+    if not d.acted and d.has("アルカシェル"):
+        m *= 0.85  # アルカシェル：最初の自分の行動まで被ダメ -15%
     return m
 
 
@@ -438,14 +512,12 @@ def hit_check(a, d, magic, crit, P, rng, skill=False, k_override=None):
 
 
 def _hit_core(a, d, magic, crit, P, rng, k_override=None):
-    if a.flash and rng.random() < P["flash_miss"]:
-        return False  # 閃光（スターブリンク）
+    if a.flash and rng.random() < P["flash_miss"][1 if magic else 0]:
+        return False  # 閃光（スターブリンク）：物理20%・魔法15%
     if d.evade_bonus and rng.random() < d.evade_bonus:
-        return False  # シャドウステップ（確定回避 +5%、仮定）
+        return False  # シャドウステップ：能力差に関係なく25%で回避（事典）
     if d.kage_ev and rng.random() < d.kage_ev:
         return False  # 影縫い
-    if d.has("ファントムボディ") and rng.random() < P["phantom_evade"]:
-        return False  # ファントムボディ（命中 -5%、仮定）
     if not magic:
         if rng.random() < min(P["minor_evade_cap"], P["luk_evade_k"] * d.stat("LUK") / max(a.stat("DEX"), 1)):
             return False
@@ -454,8 +526,10 @@ def _hit_core(a, d, magic, crit, P, rng, k_override=None):
     k = P["hit_k_crit"] if crit else (P["hit_k_magic"] if magic else P["hit_k"])
     if k_override is not None and not crit:
         k = k_override
-    p_pass = min(1.0, k * a.stat("DEX") / max(d.stat("AGI"), 1))
-    return rng.random() < p_pass
+    p_pass = k * a.stat("DEX") / max(d.stat("AGI"), 1)
+    if d.has("ファントムボディ"):
+        p_pass -= P["phantom_evade"]  # 上限を掛ける前に5ポイント引く
+    return rng.random() < min(1.0, p_pass)
 
 
 def floor_dmg(x, rng):
@@ -517,7 +591,7 @@ def normal_attack(a, d, P, rng):
         crit = rng.random() < crit_rate(a, d, P)
         if hit_check(a, d, False, crit, P, rng):
             # サガブレイズ：通常攻撃がINT参照（C2で確認）／鷹の目：DEX参照（wiki、未検証）
-            atk = a.stat("INT") if a.has("サガブレイズ") else (a.stat("DEX") if a.has("鷹の目") else a.stat("STR"))
+            atk = a.stat("INT") if a.has("サガブレイズ") else (a.stat("DEX") * 0.9 if a.has("鷹の目") else a.stat("STR"))
             deal(d, phys_damage(atk * amp(a, d, P), d, crit, P, rng, atk))
 
 
@@ -534,17 +608,23 @@ def phys_hits(a, d, sk, n, P, rng, mults=None):
             crit = sure_crit(d, rng)
         else:
             crit = sk.get("crit", True) and rng.random() < crit_rate(a, d, P, x)
-        g = amp(a, d, P, skill=True)
+        g = amp(a, d, P, skill=True, mult=m)
         if hit_check(a, d, False, crit, P, rng, skill=True):
             deal(d, phys_damage(a.stat("STR") * m * g, d, crit, P, rng, a.stat("STR") * g))
             if sk.get("poison"):
                 apply_status(d, "poison", P)
-            if sk.get("vit_down"):
-                d.mult["VIT"] = d.mult.get("VIT", 1.0) * (1 - sk["vit_down"])  # スティンガーショット
+            if sk.get("debuffs"):
+                add_down(d, sk["debuffs"])
             if sk.get("para") and d.hp > 0 and rng.random() < sk["para"]:
                 apply_status(d, "para", P)
         elif sk.get("poison"):
             apply_status(d, "poison", P)  # 付与判定は回避と無関係（wiki）
+
+
+def add_down(d, debuffs):
+    """当たるごとの能力低下を加算（上限つき）。例：スティンガーショット VIT -5%、ブレイクキャノン STR・VIT -2%（上限25%）"""
+    for s, (per, cap) in debuffs.items():
+        d.down[s] = min(cap, d.down.get(s, 0.0) + per)
 
 
 _CARNIVAL_POOL = []
@@ -570,6 +650,10 @@ def use_skill(a, d, name, P, rng):
     if k == "buff":
         for s, m in sk["buff"].items():
             a.mult[s] = a.mult.get(s, 1.0) * m
+        src = sk.get("str_from")
+        if src and a.stat(src) > a.stat("STR"):
+            # 射撃精度アップ・豪運の持ち主：DEX（LUK）が STR を上回れば差の10%を STR に加える（事典）
+            a.mult["STR"] = a.mult.get("STR", 1.0) * (1 + 0.1 * (a.stat(src) - a.stat("STR")) / max(a.stat("STR"), 1))
     elif k == "charge":
         a.charge = True
     elif k == "phys":
@@ -633,11 +717,13 @@ def use_skill(a, d, name, P, rng):
         h = sk["hits"]
         n = rng.randint(*h) if isinstance(h, tuple) else h
         mults = sk["mult"] if isinstance(sk["mult"], tuple) else (sk["mult"],) * n
-        vs_ice = name == "氷の嘲笑" and d.ice > 0  # 対アイスシールド：倍率3.0・クリあり（wiki）
+        vs_ice = name == "氷の嘲笑" and d.ice > 0  # 対アイスシールド：盾を解除して倍率2.5・クリあり（事典）
+        if vs_ice:
+            d.ice = 0.0
         for i in range(n):
             if d.hp <= 0:
                 break
-            m = 3.0 if vs_ice else mults[i]
+            m = 2.5 if vs_ice else mults[i]
             if sk.get("charge") and a.charge and i == 0:
                 m *= 2.7
                 a.charge = False
@@ -645,19 +731,27 @@ def use_skill(a, d, name, P, rng):
                 crit = sure_crit(d, rng)
             else:
                 crit = bool((sk.get("rand_crit") or vs_ice) and rng.random() < crit_rate(a, d, P, sk.get("crit_x", 1.0)))
+            if sk.get("mark"):
+                d.marks += 1  # ダークジャベリン：外れても刻印を付ける
             if not hit_check(a, d, True, crit, P, rng, skill=True,
                              k_override=P["low_hit_k"] if sk.get("low_hit") else None):
+                if sk.get("para_on_miss") and rng.random() < sk["para"]:
+                    apply_status(d, "para", P)  # ライトニングボルト：回避されても麻痺判定
                 continue
-            g = amp(a, d, P, magic=True, skill=True)
-            deal(d, magic_damage(a.stat("INT") * m * g, d, crit, P, rng, a.stat("INT") * g))
+            g = amp(a, d, P, magic=True, skill=True, mult=m)
+            hp_before = d.hp
+            dmg = magic_damage(a.stat("INT") * m * g, d, crit, P, rng, a.stat("INT") * g)
+            deal(d, dmg)
+            if sk.get("drain"):
+                heal(a, min(dmg, hp_before) * sk["drain"], P)  # ブラッディアイズ：与ダメの10%（相手の現在HPの10%が上限）
             if sk.get("para") and rng.random() < sk["para"]:
                 apply_status(d, "para", P)
             elif sk.get("sleep") and rng.random() < sk["sleep"]:
                 apply_status(d, "sleep", P)
             if sk.get("slow") and rng.random() < sk["slow"]:
                 apply_status(d, "slow", P)
-            if sk.get("int_down"):
-                d.mult["INT"] = d.mult.get("INT", 1.0) * (1 - sk["int_down"])  # アシッドレイン
+            if sk.get("debuffs"):
+                add_down(d, sk["debuffs"])  # アシッドレイン：当たるごとに INT -2%
     elif k == "heal_cur":
         heal(a, a.hp * sk["ratio"], P)
     elif k == "heal_int":
@@ -697,10 +791,10 @@ def use_skill(a, d, name, P, rng):
     elif k == "ward":
         a.ward = 1
     elif k == "steal":
-        a.attack_types.add(name)
         phys_hits(a, d, sk, 1, P, rng)
-        for s in [s for s, m in d.mult.items() if m > 1][:2]:
-            a.mult[s] = d.mult.pop(s)  # 相手の上昇効果を2つ奪う（同じステは上書き）
+        ups = sorted((s for s, m in d.mult.items() if m > 1), key=lambda s: d.base[s] * (d.mult[s] - 1), reverse=True)
+        for s in ups[:2]:
+            a.mult[s] = d.mult.pop(s)  # 相手の上昇効果のうち実数の大きい2つを奪う（同じステは上書き）
     elif k == "assassin":
         a.attack_types.add(name)
         if rng.random() < sk["success"]:
@@ -708,6 +802,8 @@ def use_skill(a, d, name, P, rng):
             crit = sure_crit(d, rng)
             if hit_check(a, d, False, crit, P, rng, skill=True):
                 deal(d, phys_damage(a.stat("STR") * sk["mult"] * g, d, crit, P, rng, a.stat("STR") * g))
+        else:
+            deal(d, rng.randint(0, 2))  # 失敗時は0〜2（事典）
     elif k == "ambush":
         a.attack_types.add(name)
         if a.bturn == 1:
@@ -717,8 +813,7 @@ def use_skill(a, d, name, P, rng):
     elif k == "iceshield":
         a.ice = sk["cut"]
     elif k == "swapmagic":
-        # ねこだまし：自分の魔法攻撃力と相手の魔法防御力を入れ替え
-        a.attack_types.add(name)
+        # ねこだまし：自分の魔法攻撃力と相手の魔法防御力を入れ替え（分類は特殊なのでステラの種類数に数えない）
         crit = rng.random() < crit_rate(a, d, P)
         if hit_check(a, d, True, crit, P, rng, skill=True):
             g = amp(a, d, P, magic=True, skill=True)
@@ -735,9 +830,8 @@ def use_skill(a, d, name, P, rng):
     elif k == "critguard":
         a.critguard = True
     elif k == "manares":
-        d.mp = a.mp
+        d.mp = a.mp + a.last_cost  # 使用者がこの技のMPを払う前の値にそろえる（事典）
     elif k == "harvest":
-        a.attack_types.add(name)
         if hit_check(a, d, True, False, P, rng, skill=True):
             if a.max_taken > 0:
                 deal(d, int(a.max_taken))  # 受けた最大ダメージ（防御無視）
@@ -759,29 +853,37 @@ def use_skill(a, d, name, P, rng):
         a.attack_types.add(name)
         a.stance, a.stance_hits = True, 0
     elif k == "mpburn":
-        d.mp = max(0, d.mp - (d.mp + a.stat("INT")) * sk["ratio"])
+        d.mp = max(0, d.mp - (a.mp + a.stat("INT")) * sk["ratio"])  # 使用者の（現在MP＋INT）×0.1（事典）
     elif k == "fudo":
         a.fudo = True
     elif k == "carnival":
         use_skill(a, d, rng.choice(carnival_pool()), P, rng)
     elif k == "mirror":
+        # 状態異常・能力低下・チャージを写す。能力上昇とクリガード等は対象外（事典）
         for s, m in a.mult.items():
-            d.mult[s] = m
+            if m < 1:
+                d.mult[s] = m
+        for s, v in a.down.items():
+            d.down[s] = v
+        if a.charge:
+            d.charge = True
         for st, on in (("poison", a.poison), ("para", a.skip > 0), ("sleep", a.sleep), ("silence", a.silence > 0),
                        ("slow", a.slow), ("aged", a.aged), ("jam", a.jam), ("flash", a.flash)):
             if on:
                 apply_status(d, st, P)
     elif k == "joker":
         a.attack_types.add(name)
+        # 初段 INT×1.8、55%で連撃が続き、続くごとに係数 +0.2（事典）
         n = 1
         while n < 20 and rng.random() < sk["cont"]:
             n += 1
-        for _ in range(n):
+        for i in range(n):
             if d.hp <= 0:
                 break
             if hit_check(a, d, True, False, P, rng, skill=True):
-                g = amp(a, d, P, magic=True, skill=True)
-                deal(d, magic_damage(a.stat("INT") * (1.5 + 0.2 * n) * g, d, False, P, rng))
+                m = sk["mult"] + sk["step"] * i
+                g = amp(a, d, P, magic=True, skill=True, mult=m)
+                deal(d, magic_damage(a.stat("INT") * m * g, d, False, P, rng))
     elif k == "waltz":
         a.attack_types.add(name)
         m = sk["mult_status"] if has_status(d) else sk["mult"]
@@ -815,8 +917,10 @@ def use_skill(a, d, name, P, rng):
         c = rng.randint(0, 3)
         if c == 0:
             a.mult["STR"] = a.mult.get("STR", 1.0) * 1.4
+            a.mult["DEX"] = a.mult.get("DEX", 1.0) * 1.05
         elif c == 1:
             a.mult["INT"] = a.mult.get("INT", 1.0) * 1.4
+            a.mult["DEX"] = a.mult.get("DEX", 1.0) * 1.05
         elif c == 2:
             heal(a, a.base["HP"] * 0.2, P)
         else:
@@ -840,11 +944,29 @@ def use_skill(a, d, name, P, rng):
         a.decoy = 1
     elif k == "kagenui":
         a.kagenui = True
+    # ---- 第7版（砲撃士・賢者）
+    elif k == "timer":
+        # ヘルタイマー：1回目は設置、2回目で INT×(2.0＋0.25×経過ターン) の魔法（旧式・8月強化後は不明）
+        if a.timer_turn < 0:
+            a.timer_turn = a.bturn
+        else:
+            a.did_attack = True
+            a.attack_types.add(name)
+            m = sk["mult"] + sk["per_turn"] * (a.bturn - a.timer_turn)
+            a.timer_turn = -1
+            crit = rng.random() < crit_rate(a, d, P)
+            if hit_check(a, d, True, crit, P, rng, skill=True):
+                g = amp(a, d, P, magic=True, skill=True, mult=m)
+                deal(d, magic_damage(a.stat("INT") * m * g, d, crit, P, rng, a.stat("INT") * g))
+    elif k == "purify":
+        st = status_list(a)
+        if st:
+            clear_status(a, rng.choice(st))  # 状態異常を無作為に1つ解除
     return True
 
 
 def do_counter(a, d, P, rng):
-    """鬼神返し：構え中に受けた攻撃回数＋1回、STR×1.7 で反撃（wiki・未検証）"""
+    """鬼神返し：構え中に受けた攻撃回数＋1回、STR×1.8 で反撃（wiki・未検証）"""
     sk = SKILLS["鬼神返し"]
     n = a.stance_hits + 1
     a.stance, a.stance_hits = False, 0
@@ -852,7 +974,7 @@ def do_counter(a, d, P, rng):
     for _ in range(n):
         if d.hp <= 0:
             return
-        g = amp(a, d, P, skill=True)
+        g = amp(a, d, P, skill=True, mult=sk["mult"])
         crit = rng.random() < crit_rate(a, d, P)
         if hit_check(a, d, False, crit, P, rng, skill=True):
             deal(d, phys_damage(a.stat("STR") * sk["mult"] * g, d, crit, P, rng, a.stat("STR") * g))
@@ -867,12 +989,19 @@ def mp_cost(a, name):
         c = max(0, c - PARAMS["priest_mp_cut"])
     if a.has("トリノトリガー"):
         x, y = PARAMS["trino_mp"]
-        c *= x + y * a.n_used
+        c *= x + y * PARAMS["trino_n"]
     return c * a.mp_mult
 
 
 def _is_active(a, j):
-    return SKILLS[a.skills[j]]["kind"] not in NON_ACTIVE_KINDS and a.uses[j] > 0
+    sk = SKILLS[a.skills[j]]
+    if sk["kind"] in NON_ACTIVE_KINDS or a.uses[j] <= 0:
+        return False
+    if sk.get("skip_if_full") and a.hp >= a.base["HP"]:
+        return False  # 神聖なる手：HP満タンなら次の枠へ
+    if sk["kind"] == "purify" and not status_list(a):
+        return False  # ピュリファイ：解除する状態異常がなければ次の枠へ
+    return True
 
 
 def act(a, d, P, rng):
@@ -880,6 +1009,7 @@ def act(a, d, P, rng):
     a.did_attack = False
     hp0 = d.hp
     again = _act(a, d, P, rng)
+    a.acted = True
     if a.did_attack:
         if d.stance:
             d.stance_hits += 1  # 鬼神返し：構え中に攻撃を受けた回数（回避も数える）
@@ -949,6 +1079,7 @@ def _act(a, d, P, rng):
         normal_attack(a, d, P, rng)  # 不発・MP不足 → 通常攻撃、次も同じスキルを試行
         return False
     a.mp -= cost
+    a.last_cost = cost
     a.uses[a.ptr % n] -= 1
     a.ptr += 1
     a.n_used += 1
