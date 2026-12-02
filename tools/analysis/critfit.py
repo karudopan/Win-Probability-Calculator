@@ -4,10 +4,10 @@ E1=json.load(open('events.json')); E2=json.load(open('events84.json')); E3=json.
 ok=lambda e: e['crit'] and e['res'] in('hit','zero') and isinstance(e['dmg'],int) and e['val']!='ng' and e['dmg']<50000
 def cd(E,att,tgt): return np.array([e['dmg'] for e in E if ok(e) and e['att']==att and e['tgt']==tgt and e.get('kind','通常')=='通常'],float)
 D={'C1 自→ミラー':(np.array([e['dmg'] for e in E1 if ok(e)],float),1045,3928),
-   'C2 自→アルミス':(cd(E2,'カルドパン','アルミス'),1045,7169),
-   'C2 アルミス→自(INT)':(cd(E2,'アルミス','カルドパン'),13945,3928),
-   'C3 自→クマモ':(cd(E3,'カルドパン','クマモコムシ'),3748,1283),
-   'C3 クマモ→自':(cd(E3,'クマモコムシ','カルドパン'),14431,2192)}
+   'C2 自→相手A':(cd(E2,'自キャラ','相手A'),1045,7169),
+   'C2 相手A→自(INT)':(cd(E2,'相手A','自キャラ'),13945,3928),
+   'C3 自→相手B':(cd(E3,'自キャラ','相手B'),3748,1283),
+   'C3 相手B→自':(cd(E3,'相手B','自キャラ'),14431,2192)}
 def sim(a,v,al,B,dl,dh):
     x=a*rng.uniform(al,1,N)+B*a-v*rng.uniform(dl,dh,N)
     return np.where(x<=0,rng.integers(0,3,N),np.floor(x))

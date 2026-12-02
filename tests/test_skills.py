@@ -89,8 +89,8 @@ def test_validation_unchanged():
     """validate.py の C2〜C5 の値（第5版の保存値）と一致すること"""
     import json
     expected = json.load(open(os.path.join(ROOT, "data", "validation", "validate_out.json"), encoding="utf-8"))
-    K3 = dict(name="カルドパン", job="旅人", HP=85264, MP=10303, STR=3748, DEX=4500, AGI=17142, INT=5516, VIT=2192, LUK=2812, skills=["双竜の躍動"])
-    Y = dict(name="ゆむにゃんい", job="旅人", HP=15584, MP=5844, STR=7575, DEX=7359, AGI=8441, INT=12770, VIT=5411, LUK=4545, skills=["疾風迅雷"])
+    K3 = dict(name="自キャラ", job="旅人", HP=85264, MP=10303, STR=3748, DEX=4500, AGI=17142, INT=5516, VIT=2192, LUK=2812, skills=["双竜の躍動"])
+    Y = dict(name="相手C", job="旅人", HP=15584, MP=5844, STR=7575, DEX=7359, AGI=8441, INT=12770, VIT=5411, LUK=4545, skills=["疾風迅雷"])
     rng = random.Random(1)
     S.SKILLS["疾風迅雷"]["uses"] = 1
     try:

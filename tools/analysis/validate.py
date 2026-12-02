@@ -1,10 +1,10 @@
 import sys, random, statistics, json
 sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '..', 'sim')); import alchemist_sim as S
-K1=dict(name='カルドパン',job='旅人',HP=120936,MP=2190,STR=1045,DEX=4066,AGI=15070,INT=4912,VIT=3928,LUK=5136,skills=['双竜の躍動'])
-K3=dict(name='カルドパン',job='旅人',HP=85264,MP=10303,STR=3748,DEX=4500,AGI=17142,INT=5516,VIT=2192,LUK=2812,skills=['双竜の躍動'])
-A=dict(name='アルミス',job='レンジャー',HP=7400,MP=5037,STR=4261,DEX=7181,AGI=10323,INT=13945,VIT=7169,LUK=4513,skills=['アースクエイク','メテオストライク','サガブレイズ','呪縛のオーラ','双竜の躍動'])
-Ku=dict(name='クマモコムシ',job='旅人',HP=80552,MP=2445,STR=14431,DEX=3295,AGI=13919,INT=3622,VIT=1283,LUK=2569,skills=['双竜の躍動'])
-Y=dict(name='ゆむにゃんい',job='旅人',HP=15584,MP=5844,STR=7575,DEX=7359,AGI=8441,INT=12770,VIT=5411,LUK=4545,skills=['疾風迅雷'])
+K1=dict(name='自キャラ',job='旅人',HP=120936,MP=2190,STR=1045,DEX=4066,AGI=15070,INT=4912,VIT=3928,LUK=5136,skills=['双竜の躍動'])
+K3=dict(name='自キャラ',job='旅人',HP=85264,MP=10303,STR=3748,DEX=4500,AGI=17142,INT=5516,VIT=2192,LUK=2812,skills=['双竜の躍動'])
+A=dict(name='相手A',job='レンジャー',HP=7400,MP=5037,STR=4261,DEX=7181,AGI=10323,INT=13945,VIT=7169,LUK=4513,skills=['アースクエイク','メテオストライク','サガブレイズ','呪縛のオーラ','双竜の躍動'])
+Ku=dict(name='相手B',job='旅人',HP=80552,MP=2445,STR=14431,DEX=3295,AGI=13919,INT=3622,VIT=1283,LUK=2569,skills=['双竜の躍動'])
+Y=dict(name='相手C',job='旅人',HP=15584,MP=5844,STR=7575,DEX=7359,AGI=8441,INT=12770,VIT=5411,LUK=4545,skills=['疾風迅雷'])
 def run(a,b,n=3000,seed=1):
     rng=random.Random(seed); wins=0; T=[]; loss=[]; orig=S.act
     for _ in range(n):

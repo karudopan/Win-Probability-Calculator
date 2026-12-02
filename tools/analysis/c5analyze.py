@@ -1,4 +1,4 @@
-"""C5（スキルありのカルドパン 対 クマモコムシ）の集計"""
+"""C5（スキルありの自キャラ 対 相手B）の集計"""
 import json, collections, math, statistics
 import numpy as np
 
@@ -19,8 +19,8 @@ print('dup turns', dup, 'events', len(keep))
 
 K = dict(STR=3748, DEX=4500, AGI=17142, VIT=2192, LUK=2812, INT=5516)
 Ku = dict(STR=14431, DEX=3295, AGI=13919, VIT=1283, LUK=2569, INT=3622)
-ST = {'カルドパン': K, 'クマモコムシ': Ku}
-OTHER = {'カルドパン': 'クマモコムシ', 'クマモコムシ': 'カルドパン'}
+ST = {'自キャラ': K, '相手B': Ku}
+OTHER = {'自キャラ': '相手B', '相手B': '自キャラ'}
 
 
 def ci(k, n):
@@ -34,7 +34,7 @@ print(collections.Counter((e['att'], e['kind']) for e in keep).most_common(20))
 # --- スキル別：回数・回避・クリ・ダメージ
 rng = np.random.default_rng(0); N = 200000
 U = lambda a, b: rng.uniform(a, b, N)
-for att in ('カルドパン', 'クマモコムシ'):
+for att in ('自キャラ', '相手B'):
     A = ST[att]; D = ST[OTHER[att]]
     print(f'\n===== {att}（攻撃側） DEX/AGI={A["DEX"]/D["AGI"]:.3f}')
     for kind in sorted({e['kind'] for e in keep if e['att'] == att}):
@@ -95,5 +95,5 @@ json.dump({a: dict(v) for a, v in seqs.items()}, open('seqsC5.json', 'w'), ensur
 deaths = {}
 for e in keep:
     if e['dead'] and e['battle'] not in deaths: deaths[e['battle']] = (e['tgt'], e['turn'])
-w = collections.Counter('自分勝ち' if t == 'クマモコムシ' else '相手勝ち' for t, _ in deaths.values())
+w = collections.Counter('自分勝ち' if t == '相手B' else '相手勝ち' for t, _ in deaths.values())
 print('\n決着', dict(w), '決着ターン平均', round(statistics.mean(t for _, t in deaths.values()), 1), 'n', len(deaths))

@@ -14,4 +14,4 @@ jb = S.JOB_BONUS; S.JOB_BONUS = {}; run('職業補正なし（表示値に込み
 P = dict(S.PARAMS); P['timeout_rule'] = 'hp_ratio'; run('時間切れ=HP割合（旧仕様）', P=P)
 fb = dict(S.SKILLS['ファイアボール']); S.SKILLS['ファイアボール'].pop('rand_crit'); run('ファイアボールのクリなし'); S.SKILLS['ファイアボール'] = fb
 m = dict(S.SKILLS['メテオストライク']); S.SKILLS['メテオストライク']['mp_int'] = False; run('メテオMP消費INT依存なし'); S.SKILLS['メテオストライク'] = m
-r = dict(E[6]); E[6]['HP'] = 720; run('rimu HP=720（72が読み違いの場合）'); E[6].update(r)
+r = dict(E[6]); E[6]['HP'] = 720; run('12月大会#7 HP=720（72が読み違いの場合）'); E[6].update(r)

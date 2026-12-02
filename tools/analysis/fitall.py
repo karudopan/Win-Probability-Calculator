@@ -4,9 +4,9 @@ E1=json.load(open('events.json')); E2=json.load(open('events84.json')); E3=json.
 ST={'K1':dict(STR=1045,DEX=4066,AGI=15070,VIT=3928,LUK=5136),'A':dict(STR=4261,DEX=7181,AGI=10323,VIT=7169,LUK=4513),
     'K3':dict(STR=3748,DEX=4500,AGI=17142,VIT=2192,LUK=2812),'Ku':dict(STR=14431,DEX=3295,AGI=13919,VIT=1283,LUK=2569),
     'Y':dict(STR=7575,DEX=7359,AGI=8441,VIT=5411,LUK=4545)}
-G=[('C1 自→ミラー',E1,None,None,'K1','K1'),('C2 自→アルミス',E2,'カルドパン','アルミス','K1','A'),('C2 アルミス→自',E2,'アルミス','カルドパン','A','K1'),
-   ('C3 自→クマモ',E3,'カルドパン','クマモコムシ','K3','Ku'),('C3 クマモ→自',E3,'クマモコムシ','カルドパン','Ku','K3'),
-   ('C4 自→ゆむ',E4,'カルドパン','ゆむにゃんい','K3','Y'),('C4 ゆむ→自',E4,'ゆむにゃんい','カルドパン','Y','K3')]
+G=[('C1 自→ミラー',E1,None,None,'K1','K1'),('C2 自→相手A',E2,'自キャラ','相手A','K1','A'),('C2 相手A→自',E2,'相手A','自キャラ','A','K1'),
+   ('C3 自→相手B',E3,'自キャラ','相手B','K3','Ku'),('C3 相手B→自',E3,'相手B','自キャラ','Ku','K3'),
+   ('C4 自→相手C',E4,'自キャラ','相手C','K3','Y'),('C4 相手C→自',E4,'相手C','自キャラ','Y','K3')]
 R=[]
 for name,E,att,tgt,sa,sd in G:
     S=[e for e in E if (att is None or (e['att']==att and e['tgt']==tgt)) and e.get('kind','通常')=='通常']
