@@ -1,0 +1,6 @@
+# シミュレーター：標準ライブラリのみ（Python 3.9+）
+# 解析・動画パイプライン：
+numpy
+Pillow
+openpyxl
+# 外部コマンド：ffmpeg, tesseract（言語データ jpn, eng）

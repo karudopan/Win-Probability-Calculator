@@ -1,0 +1,34 @@
+{
+ "title": "（大会名）",
+ "source": "スクリーンショットから転記",
+ "notes": [],
+ "entrants": [
+  {
+   "name": "出場者1",
+   "job": "旅人",
+   "HP": 1000,
+   "MP": 300,
+   "STR": 200,
+   "DEX": 200,
+   "AGI": 150,
+   "INT": 150,
+   "VIT": 200,
+   "LUK": 100,
+   "skills": [
+    "勇猛果敢",
+    "疾風迅雷"
+   ],
+   "skill_aliases": {
+    "（ゲーム内で変更した名前）": "（実スキル名）"
+   }
+  },
+  {
+   "...": "8人まで番号順に"
+  }
+ ],
+ "actual_result": {
+  "qf_winners": [],
+  "sf_winners": [],
+  "champion": null
+ }
+}
