@@ -54,6 +54,7 @@ Claude Code はまずこのファイルを読み、詳細は docs/ を参照す�
 | `data/validation/` | 動画から抽出した攻撃イベント（events_C1〜C5.json）、行動順、当てはめ結果、検証ブック（xlsx）、攻撃ログCSV |
 | `tools/video_pipeline/` | 動画解析スクリプト（ffmpeg + tesseract jpn） |
 | `tools/analysis/` | 当てはめ・検証・感度分析・xlsx生成のスクリプト |
+| `share/` | 共同作成者向けの共有パッケージ（式・対戦記録・スキル表のみ）。`python tools/analysis/build_share.py` で作り直す（本文は `tools/analysis/share_doc.md`）。式を変えたら作り直すこと |
 
 元の動画（9本・計2.4GB）はこのフォルダに入っていない。再解析が必要ならユーザーに再提供を頼む。
 
