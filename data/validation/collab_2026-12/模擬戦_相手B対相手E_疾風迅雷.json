@@ -1,0 +1,1131 @@
+{
+ "version": 1,
+ "a": "相手B",
+ "b": "相手E",
+ "notes": "2026-12-01 5万調整・相手Bから挑戦。相手Bは疾風迅雷のみ、パッシブなし。HP 78112 / MP 9938 / STR 9079 / DEX 6595 / AGI 10012 / INT 2785 / VIT 4017 / LUK 4438。時刻は録画先頭からの秒。",
+ "recording": "Screen_Recording_20261201_133715.mp4",
+ "bouts": [
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 0.0,
+   "resultSeconds": 4.0,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージなし"
+    },
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 11818
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 4.48,
+   "resultSeconds": 7.42
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "A",
+   "openingSeconds": 8.56,
+   "resultSeconds": 11.63
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "A",
+   "openingSeconds": 12.33,
+   "resultSeconds": 13.3
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 13.89,
+   "resultSeconds": 18.21,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "遺物が赤く閃く",
+     "ダメージ": 37513
+    },
+    {
+     "表示": "数値ダメージなし"
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 18.77,
+   "resultSeconds": 19.47,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 13013
+    },
+    {
+     "表示": "テンタクリティカル",
+     "ダメージ": 36543
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 20.35,
+   "resultSeconds": 22.0,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージなし"
+    },
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 9119
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 22.55,
+   "resultSeconds": 24.36,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 9728
+    },
+    {
+     "表示": "数値ダメージなし"
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 25.06,
+   "resultSeconds": 26.46,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 9517
+    },
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 8581
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 27.17,
+   "resultSeconds": 31.57,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 10192
+    },
+    {
+     "表示": "数値ダメージなし"
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 32.06,
+   "resultSeconds": 37.38,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 11777
+    },
+    {
+     "表示": "数値ダメージなし"
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 38.08,
+   "resultSeconds": 43.2,
+   "初手": "通常攻撃"
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 43.69,
+   "resultSeconds": 44.66,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 12673
+    },
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 12123
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 45.22,
+   "resultSeconds": 48.86
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 49.56,
+   "resultSeconds": 52.22,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージなし"
+    },
+    {
+     "表示": "数値ダメージなし"
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 52.78,
+   "resultSeconds": 57.82,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 8043
+    },
+    {
+     "表示": "数値ダメージなし"
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 58.44,
+   "resultSeconds": 62.86
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 63.73,
+   "resultSeconds": 68.47
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 69.02,
+   "resultSeconds": 69.58,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 13897
+    },
+    {
+     "表示": "遺物が赤く閃く",
+     "ダメージ": 37126
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 70.28,
+   "resultSeconds": 72.95,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 11480
+    },
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 10308
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 73.52,
+   "resultSeconds": 76.5
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "A",
+   "openingSeconds": 77.0,
+   "resultSeconds": 79.1
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 79.95,
+   "resultSeconds": 82.88,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージなし"
+    },
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 12911
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 83.44,
+   "resultSeconds": 85.26,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージなし"
+    },
+    {
+     "表示": "テンタクリティカル",
+     "ダメージ": 31996
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 85.83,
+   "resultSeconds": 88.76,
+   "初手": "通常攻撃"
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 89.33,
+   "resultSeconds": 93.94
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 94.64,
+   "resultSeconds": 98.28,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 9136
+    },
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 11177
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 98.84,
+   "resultSeconds": 99.4,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 12410
+    },
+    {
+     "表示": "遺物が赤く閃く",
+     "ダメージ": 34836
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "A",
+   "openingSeconds": 99.96,
+   "resultSeconds": 101.5
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 102.49,
+   "resultSeconds": 105.28,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージなし"
+    },
+    {
+     "表示": "数値ダメージなし"
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 105.84,
+   "resultSeconds": 108.5
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 109.2,
+   "resultSeconds": 111.58,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 11801
+    },
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 8591
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 112.14,
+   "resultSeconds": 115.23
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 115.78,
+   "resultSeconds": 120.67
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "A",
+   "openingSeconds": 121.1,
+   "resultSeconds": 124.89
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "A",
+   "openingSeconds": 125.45,
+   "resultSeconds": 126.31
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 126.85,
+   "resultSeconds": 127.55,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 10981
+    },
+    {
+     "表示": "数値ダメージなし"
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "A",
+   "openingSeconds": 128.24,
+   "resultSeconds": 129.93
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 130.49,
+   "resultSeconds": 134.4
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 134.97,
+   "resultSeconds": 139.72
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 140.3,
+   "resultSeconds": 145.49,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 12089
+    },
+    {
+     "表示": "数値ダメージなし"
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 145.88,
+   "resultSeconds": 147.14,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 9198
+    },
+    {
+     "表示": "テンタクリティカル",
+     "ダメージ": 29835
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "A",
+   "openingSeconds": 147.99,
+   "resultSeconds": 152.6
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 153.03,
+   "resultSeconds": 154.42,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 12927
+    },
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 12204
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "A",
+   "openingSeconds": 154.99,
+   "resultSeconds": 157.92
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 158.77,
+   "resultSeconds": 160.03,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 12136
+    },
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 12624
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 160.73,
+   "resultSeconds": 164.64
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 165.21,
+   "resultSeconds": 167.64,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 9112
+    },
+    {
+     "表示": "数値ダメージなし"
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 168.56,
+   "resultSeconds": 171.36,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 13862
+    },
+    {
+     "表示": "数値ダメージなし"
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 171.95,
+   "resultSeconds": 176.96,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージなし"
+    },
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 11556
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 177.38,
+   "resultSeconds": 180.88
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 181.44,
+   "resultSeconds": 183.12,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 9942
+    },
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 12050
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 183.69,
+   "resultSeconds": 186.91
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 187.47,
+   "resultSeconds": 189.05,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 12462
+    },
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 12867
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 189.89,
+   "resultSeconds": 194.6,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 8465
+    },
+    {
+     "表示": "数値ダメージなし"
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 195.3,
+   "resultSeconds": 196.43,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "テンタクリティカル",
+     "ダメージ": 29720
+    },
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 11707
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 196.98,
+   "resultSeconds": 198.39,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 11837
+    },
+    {
+     "表示": "数値ダメージなし"
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 198.94,
+   "resultSeconds": 199.36,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 12181
+    },
+    {
+     "表示": "遺物が赤く閃く",
+     "ダメージ": 35935
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 199.94,
+   "resultSeconds": 204.16,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージなし"
+    },
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 9103
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 204.68,
+   "resultSeconds": 208.61
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "A",
+   "openingSeconds": 209.16,
+   "resultSeconds": 211.96
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 212.53,
+   "resultSeconds": 215.32
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "A",
+   "openingSeconds": 215.88,
+   "resultSeconds": 219.94
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 220.5,
+   "resultSeconds": 224.31
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 224.84,
+   "resultSeconds": 227.5
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "A",
+   "openingSeconds": 228.06,
+   "resultSeconds": 229.88
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 230.46,
+   "resultSeconds": 232.27,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 12244
+    },
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 14330
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 232.84,
+   "resultSeconds": 234.36,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 7388
+    },
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 8821
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 235.06,
+   "resultSeconds": 235.62,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "遺物が赤く閃く",
+     "ダメージ": 30666
+    },
+    {
+     "表示": "遺物が赤く閃く",
+     "ダメージ": 34552
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 236.32,
+   "resultSeconds": 241.5,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージなし"
+    },
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 15158
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "A",
+   "openingSeconds": 242.06,
+   "resultSeconds": 244.02
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 244.6,
+   "resultSeconds": 247.1,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージなし"
+    },
+    {
+     "表示": "数値ダメージなし"
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "A",
+   "openingSeconds": 247.8,
+   "resultSeconds": 249.34
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 249.9,
+   "resultSeconds": 252.14,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 10139
+    },
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 11834
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 252.71,
+   "resultSeconds": 255.23
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 255.79,
+   "resultSeconds": 259.28
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "A",
+   "openingSeconds": 259.84,
+   "resultSeconds": 263.49
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 264.04,
+   "resultSeconds": 266.15,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 13658
+    },
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 14054
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "A",
+   "openingSeconds": 266.71,
+   "resultSeconds": 270.39
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 270.76,
+   "resultSeconds": 272.02,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 9981
+    },
+    {
+     "表示": "遺物が赤く閃く",
+     "ダメージ": 33433
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 272.88,
+   "resultSeconds": 274.0,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "テンタクリティカル",
+     "ダメージ": 31446
+    },
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 8213
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 274.68,
+   "resultSeconds": 278.46
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 279.02,
+   "resultSeconds": 282.25,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージなし"
+    },
+    {
+     "表示": "数値ダメージなし"
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 282.67,
+   "resultSeconds": 285.6,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 8114
+    },
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 10332
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 286.25,
+   "resultSeconds": 289.52,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 10369
+    },
+    {
+     "表示": "数値ダメージなし"
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 290.08,
+   "resultSeconds": 292.6
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "A",
+   "openingSeconds": 293.16,
+   "resultSeconds": 294.01
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 294.7,
+   "resultSeconds": 295.68,
+   "初手": "疾風迅雷",
+   "疾風迅雷の各打": [
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 13075
+    },
+    {
+     "表示": "数値ダメージ",
+     "ダメージ": 12032
+    }
+   ]
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "A",
+   "openingSeconds": 296.24,
+   "resultSeconds": 298.9
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 299.63,
+   "resultSeconds": 304.12
+  }
+ ]
+}

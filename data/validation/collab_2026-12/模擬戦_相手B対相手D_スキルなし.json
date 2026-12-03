@@ -1,0 +1,1255 @@
+{
+ "version": 1,
+ "a": "相手B",
+ "b": "相手D",
+ "notes": "2026-12-01 5万調整・相手Bから挑戦。相手Bはスキルなし。HP 78112 / MP 9938 / STR 9079 / DEX 6595 / AGI 10012 / INT 2785 / VIT 4017 / LUK 4438。時刻は録画先頭からの秒。",
+ "recording": "Screen_Recording_20261201_130843.mp4",
+ "bouts": [
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 0.0,
+   "resultSeconds": 3.92
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 4.76,
+   "resultSeconds": 8.13
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 8.69,
+   "resultSeconds": 10.92
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 11.62,
+   "resultSeconds": 13.87
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 14.57,
+   "resultSeconds": 18.77
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 19.46,
+   "resultSeconds": 25.07
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 25.76,
+   "resultSeconds": 31.22
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 31.92,
+   "resultSeconds": 34.33
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 35.0,
+   "resultSeconds": 39.42
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 39.91,
+   "resultSeconds": 42.0
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 42.62,
+   "resultSeconds": 45.5
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 46.06,
+   "resultSeconds": 48.44
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 49.01,
+   "resultSeconds": 51.39
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 51.94,
+   "resultSeconds": 54.88
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 55.46,
+   "resultSeconds": 57.54
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 58.24,
+   "resultSeconds": 61.46
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 62.02,
+   "resultSeconds": 64.17
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 64.68,
+   "resultSeconds": 69.72
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 70.14,
+   "resultSeconds": 72.8
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 73.36,
+   "resultSeconds": 76.86
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 77.42,
+   "resultSeconds": 80.08
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 80.64,
+   "resultSeconds": 82.32
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 82.89,
+   "resultSeconds": 85.27
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 86.1,
+   "resultSeconds": 89.66
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 90.3,
+   "resultSeconds": 93.97
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 94.52,
+   "resultSeconds": 97.31
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 97.86,
+   "resultSeconds": 100.52
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 101.08,
+   "resultSeconds": 103.61
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 104.16,
+   "resultSeconds": 109.49
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 110.04,
+   "resultSeconds": 112.28
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 112.98,
+   "resultSeconds": 116.06
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 116.64,
+   "resultSeconds": 118.58
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 119.29,
+   "resultSeconds": 122.67
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 123.2,
+   "resultSeconds": 127.48
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 128.11,
+   "resultSeconds": 132.44
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 133.0,
+   "resultSeconds": 135.47
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 135.94,
+   "resultSeconds": 139.68
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 140.15,
+   "resultSeconds": 143.37
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 143.92,
+   "resultSeconds": 145.22
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 145.88,
+   "resultSeconds": 149.16
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 149.55,
+   "resultSeconds": 151.77
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 152.33,
+   "resultSeconds": 154.42
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 154.98,
+   "resultSeconds": 157.24
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 157.64,
+   "resultSeconds": 159.6
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 160.17,
+   "resultSeconds": 163.45
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 163.82,
+   "resultSeconds": 166.36
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 166.88,
+   "resultSeconds": 171.22
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 171.78,
+   "resultSeconds": 175.14
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 175.96,
+   "resultSeconds": 181.03
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 181.6,
+   "resultSeconds": 182.78
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 183.4,
+   "resultSeconds": 187.19
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 187.74,
+   "resultSeconds": 192.95
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 193.48,
+   "resultSeconds": 196.14
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 196.7,
+   "resultSeconds": 202.07
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 202.58,
+   "resultSeconds": 206.08
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 206.78,
+   "resultSeconds": 209.72
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 210.28,
+   "resultSeconds": 212.99
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 213.5,
+   "resultSeconds": 216.44
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 217.0,
+   "resultSeconds": 218.83
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 219.39,
+   "resultSeconds": 221.2
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 221.76,
+   "resultSeconds": 223.44
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 224.14,
+   "resultSeconds": 226.56
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 227.09,
+   "resultSeconds": 230.58
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 231.14,
+   "resultSeconds": 233.8
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 234.36,
+   "resultSeconds": 236.88
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 237.59,
+   "resultSeconds": 240.17
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 241.09,
+   "resultSeconds": 242.2
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 242.76,
+   "resultSeconds": 246.96
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 247.58,
+   "resultSeconds": 250.88
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 251.47,
+   "resultSeconds": 254.8
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 255.37,
+   "resultSeconds": 257.05
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 257.6,
+   "resultSeconds": 259.28
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 259.84,
+   "resultSeconds": 261.53
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 262.08,
+   "resultSeconds": 266.98
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 267.54,
+   "resultSeconds": 270.8
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 271.32,
+   "resultSeconds": 274.4
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 274.97,
+   "resultSeconds": 276.64
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 277.34,
+   "resultSeconds": 280.58
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 281.12,
+   "resultSeconds": 284.76
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 285.32,
+   "resultSeconds": 288.4
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 288.82,
+   "resultSeconds": 291.34
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 291.9,
+   "resultSeconds": 294.01
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 294.84,
+   "resultSeconds": 296.8
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 297.5,
+   "resultSeconds": 300.16
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 300.86,
+   "resultSeconds": 303.27
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 303.8,
+   "resultSeconds": 307.17
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 307.72,
+   "resultSeconds": 309.68
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 310.38,
+   "resultSeconds": 311.65
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 312.21,
+   "resultSeconds": 314.86
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 315.42,
+   "resultSeconds": 319.34
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 319.9,
+   "resultSeconds": 322.0
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 322.57,
+   "resultSeconds": 323.97
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 324.52,
+   "resultSeconds": 327.54
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 328.02,
+   "resultSeconds": 330.12
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 330.71,
+   "resultSeconds": 333.62
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 334.04,
+   "resultSeconds": 335.08
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 335.58,
+   "resultSeconds": 338.24
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 338.8,
+   "resultSeconds": 341.39
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 341.89,
+   "resultSeconds": 344.98
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 345.52,
+   "resultSeconds": 349.45
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 350.0,
+   "resultSeconds": 351.54
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 352.11,
+   "resultSeconds": 353.54
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 354.07,
+   "resultSeconds": 356.3
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 356.86,
+   "resultSeconds": 360.98
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 361.48,
+   "resultSeconds": 363.86
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 364.56,
+   "resultSeconds": 366.52
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 367.08,
+   "resultSeconds": 368.77
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 369.34,
+   "resultSeconds": 370.59
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 371.29,
+   "resultSeconds": 374.92
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 375.62,
+   "resultSeconds": 377.88
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 378.43,
+   "resultSeconds": 381.5
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 382.07,
+   "resultSeconds": 386.55
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 387.1,
+   "resultSeconds": 389.35
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 390.32,
+   "resultSeconds": 392.29
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 392.84,
+   "resultSeconds": 395.08
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 395.64,
+   "resultSeconds": 396.62
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 397.6,
+   "resultSeconds": 400.54
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 401.1,
+   "resultSeconds": 402.78
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 403.39,
+   "resultSeconds": 408.57
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 409.23,
+   "resultSeconds": 412.3
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 412.86,
+   "resultSeconds": 416.36
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 416.92,
+   "resultSeconds": 420.7
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 421.26,
+   "resultSeconds": 425.18
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 425.75,
+   "resultSeconds": 428.54
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 429.24,
+   "resultSeconds": 430.92
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 431.48,
+   "resultSeconds": 435.6
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 436.1,
+   "resultSeconds": 438.21
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 438.76,
+   "resultSeconds": 440.5
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 441.0,
+   "resultSeconds": 442.26
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 442.82,
+   "resultSeconds": 444.08
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 444.78,
+   "resultSeconds": 447.58
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 448.28,
+   "resultSeconds": 450.39
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 450.94,
+   "resultSeconds": 455.59
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 456.13,
+   "resultSeconds": 459.34
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 459.94,
+   "resultSeconds": 464.94
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 465.5,
+   "resultSeconds": 469.14
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "A",
+   "openingSeconds": 469.72,
+   "resultSeconds": 471.53
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 472.36,
+   "resultSeconds": 475.58
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 476.14,
+   "resultSeconds": 481.18
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 481.75,
+   "resultSeconds": 484.83
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 485.38,
+   "resultSeconds": 488.05
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 488.6,
+   "resultSeconds": 491.68
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 492.38,
+   "resultSeconds": 495.61
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 496.3,
+   "resultSeconds": 498.41
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 498.97,
+   "resultSeconds": 503.21
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 503.72,
+   "resultSeconds": 507.4
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 507.78,
+   "resultSeconds": 510.36
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 510.86,
+   "resultSeconds": 512.97
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 513.52,
+   "resultSeconds": 515.25
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 515.78,
+   "resultSeconds": 518.0
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 518.56,
+   "resultSeconds": 519.97
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 520.52,
+   "resultSeconds": 522.34
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 523.04,
+   "resultSeconds": 524.73
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 525.28,
+   "resultSeconds": 527.1
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 527.72,
+   "resultSeconds": 529.63
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 530.21,
+   "resultSeconds": 531.87
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 532.28,
+   "resultSeconds": 533.68
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 534.24,
+   "resultSeconds": 536.34
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 536.92,
+   "resultSeconds": 540.43
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 540.82,
+   "resultSeconds": 544.89
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 545.44,
+   "resultSeconds": 547.12
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 547.68,
+   "resultSeconds": 549.22
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 549.78,
+   "resultSeconds": 551.74
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 552.3,
+   "resultSeconds": 554.41
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 554.83,
+   "resultSeconds": 556.78
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 557.34,
+   "resultSeconds": 559.02
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 559.59,
+   "resultSeconds": 562.11
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 562.81,
+   "resultSeconds": 564.63
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 565.18,
+   "resultSeconds": 567.84
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 568.4,
+   "resultSeconds": 571.93
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 572.6,
+   "resultSeconds": 576.25
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 576.96,
+   "resultSeconds": 579.18
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 579.74,
+   "resultSeconds": 582.74
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 583.66,
+   "resultSeconds": 586.6
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 587.3,
+   "resultSeconds": 591.51
+  },
+  {
+   "challenger": "A",
+   "first": "A",
+   "winner": "B",
+   "openingSeconds": 592.06,
+   "resultSeconds": 594.63
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 595.0,
+   "resultSeconds": 598.36
+  },
+  {
+   "challenger": "A",
+   "first": "B",
+   "winner": "B",
+   "openingSeconds": 599.06,
+   "resultSeconds": 601.58
+  }
+ ]
+}
